@@ -118,11 +118,11 @@ The adaptation property should be a vector with one element per trial (use NaN o
 
 After the object array has been created, call the objective_COIN method:
 ```
-o = obj.objective_COIN;
+negativeLogLikelihood = obj.objective_COIN;
 ```
 This returns a stochastic estimate of the negative log-likelihood, which can be passed to an optimiser. The estimate is stochastic because it is calculated from simulations that are conditioned on random observation noise. To aid parameter optimisation, the variance of the estimate can be reduced by increasing the number of runs using the R property (this is best done in conjunction with [parallel computing](#parallel-computing) to avoid long runtimes). An optimiser that can handle a stochastic objective function should also be used (e.g., [BADS](https://github.com/lacerbi/bads)).
 
-For example code of how to fit the full COIN model (including sensory cues) to data using BADS, see [](https://github.com/jamesheald/COIN/blob/main/COIN.m) file.
+For an example of how to fit the full COIN model (with sensory cues) to synthetic data using BADS, see [fit_COIN_example.m](https://github.com/jamesheald/COIN/blob/main/fit_COIN_example.m).
 
 ## Inferring internal representations of the COIN model fit to adaptation data
 
