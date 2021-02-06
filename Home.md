@@ -95,7 +95,7 @@ The COIN model is fit to data by finding the parameters that minimise the negati
 ```
 obj(1,8) = COIN; % array of 8 objects
 ```
-For each object, define the model parameters, the paradigm and the adaptation data appropriate for the participant using the [properties](#properties) of the object. The adaptation property should be a vector with one element per trial (use NaN on trials where adaptation was not measured), and the number of adaptation measurements should be the same for all participants (the *n*th average adaptation measurement is the average *n*th adaptation measurement across participants).  
+For each object, define the model parameters, the paradigm and the adaptation data appropriate for the corresponding participant using the [properties](#properties) of the object. The adaptation property should be a vector with one element per trial (use NaN on trials where adaptation was not measured), and the number of adaptation measurements should be the same for all participants (the *n*th average adaptation measurement is the average *n*th adaptation measurement across participants).  
 
 After the properties of the object array have been set, call the objective_COIN method:
 ```
