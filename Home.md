@@ -22,7 +22,7 @@ This object has [properties](#properties) that define the model (e.g., model par
 
 ## Running the model
 
-To simulate learning on a simple spontaneous recovery paradigm, first define a series of perturbations (use NaN to indicate a channel trial):
+To simulate learning on a simple spontaneous recovery paradigm, define a series of perturbations (use NaN to indicate a channel trial):
 ```
 obj.x = [zeros(1,50) ones(1,125) -ones(1,15) NaN(1,150)];
 ```
@@ -89,11 +89,11 @@ This will generate the requested plots&mdash;a state | context plot and a predic
 
 ## Fitting the model to data
 
-The COIN model can be fit either to an individual participants’ data or to the average data of a group of participants. Here, the group case is considered, as an individual participant is a special case of a group with 1 member.
+The COIN model can be fit either to an individual participants’ data or to the average data of a group of participants. Here, the group case is presented, as an individual participant is a special case of a group with 1 member.
 
 The COIN model is fit to data by finding the parameters that minimise the negative log of the likelihood function. To calculate the negative log-likelihood, create an object array with one object per participant: 
 ```
-obj(1,8) = COIN; % array of 8 objects
+obj(1,8) = COIN; % array of 8 objects for a group of 8 participants
 ```
 For each object, define the model parameters, the paradigm and the adaptation data appropriate for the corresponding participant using the [properties](#properties) of the object. The adaptation property should be a vector with one element per trial (use NaN on trials where adaptation was not measured), and the number of adaptation measurements should be the same for all participants (the *n*th average adaptation measurement is the average *n*th adaptation measurement across participants).  
 
