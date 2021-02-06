@@ -91,15 +91,19 @@ This will generate the requested plots&mdash;a state | context plot and a predic
 
 The COIN model can be fit either to an individual participants’ data or to the average data of a group of participants. Here, the group case is considered, as an individual participant is a special case of a group with 1 member.
 
-The COIN model is fit to data by finding the parameters that minimise the negative log of the likelihood function. To calculate the negative log-likelihood, create an object array with one object per participant. For each object, define the model parameters, the paradigm and the adaptation data using the [properties](#properties) of the object. The adaptation property should be a vector with one element per trial (use NaN on trials where adaptation was not measured), and the number of adaptation measurements should be the same for all participants (the *n*th average adaptation measurement is the average *n*th adaptation measurement across participants).  
+The COIN model is fit to data by finding the parameters that minimise the negative log of the likelihood function. To calculate the negative log-likelihood, create an object array with one object per participant: 
+```
+obj(1,8) = COIN; % an array of 8 objects
+```
+For each object, define the model parameters, the paradigm and the adaptation data using the [properties](#properties) of the object. The adaptation property should be a vector with one element per trial (use NaN on trials where adaptation was not measured), and the number of adaptation measurements should be the same for all participants (the *n*th average adaptation measurement is the average *n*th adaptation measurement across participants).  
 
-After the object array has been created, call the objective_COIN method:
+After the properties of the object array have been set, call the objective_COIN method:
 ```
 negativeLogLikelihood = obj.objective_COIN;
 ```
 This returns a stochastic estimate of the negative log-likelihood, which can be passed to an optimiser. The estimate is stochastic because it is calculated from simulations that are conditioned on random observation noise. To aid parameter optimisation, the variance of the estimate can be reduced by increasing the number of runs using the R property (this is best done in conjunction with [parallel computing](#parallel-computing) to avoid long runtimes). An optimiser that can handle a stochastic objective function should also be used (e.g., [BADS](https://github.com/lacerbi/bads)).
 
-For code showing how to fit the full COIN model (with sensory cues) to synthetic data using BADS, see [fit_COIN_example.m](https://github.com/jamesheald/COIN/blob/main/fit_COIN_example.m).
+To see code showing how to fit the full COIN model (with sensory cues) to synthetic data using BADS, see [fit_COIN_example.m](https://github.com/jamesheald/COIN/blob/main/fit_COIN_example.m).
 
 ## Inferring internal representations of the COIN model fit to adaptation data
 
