@@ -53,7 +53,7 @@ Online inference does not require all of the past values of all inferred variabl
 ```
 obj.store = {'k','cFilt'};
 ```
-The store property must be set before calling the run_COIN method. The stored variables can be analysed after the model has been run. For example, to compute the Kalman gain of the context with the highest responsibility:
+The store property must be set before calling the run_COIN method. The stored variables can be analysed after the model has run. For example, to compute the Kalman gain of the context with the highest responsibility:
 ```
 for run = 1:obj.R % loop over runs
     for trial = 1:numel(obj.x) % loop over trials
@@ -81,7 +81,7 @@ obj.cPredPlot = true; % plot the predicted probabilities
 ```
 These properties should be set before calling the run_COIN method so that the variables needed to generate the plots can be stored. For a full list of variables that can be plotted and how to plot them, see the plot flags and plot inputs sections of [Properties](#properties).
 
-After the model ha run, call the plot_COIN method:
+After the model has run, call the plot_COIN method:
 ```
 P = obj.plot_COIN(S,w);
 ```
