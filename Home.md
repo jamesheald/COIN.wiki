@@ -85,7 +85,7 @@ After the model has run, call the plot_COIN method:
 ```
 P = obj.plot_COIN(S,w);
 ```
-This will generate the requested plots&mdash;a state | context plot and a predicted probabilities plot in this example. The structure P contains the data that is plotted (to see how the data in P is plotted, view the generate_figures method in COIN.m). Note that these plots may take some time to generate, as they require contexts in multiple particles and multiple runs to be relabelled on each trial. Once the contexts have been relabelled, the relevant variables or distributions are averaged across particles and runs. In general, using more runs will result in less variable/noisy results.
+This will generate the requested plots&mdash;a state | context plot and a predicted probabilities plot in this example. The structure P contains the data that is plotted (to see how the data in P is plotted, view the generate_figures method in COIN.m). Note that these plots may take some time to generate, as they require contexts in multiple particles and multiple runs to be relabelled on each trial. Once the contexts have been relabelled, the relevant variables or distributions are averaged across particles and runs. In general, using more runs will result in less variable results.
 
 ## Fitting the model to data
 
@@ -93,9 +93,9 @@ The COIN model can be fit either to an individual participants’ data or to the
 
 The COIN model is fit to data by finding the parameters that minimise the negative log of the likelihood function. To calculate the negative log-likelihood, create an object array with one object per participant: 
 ```
-obj(1,8) = COIN; % an array of 8 objects
+obj(1,8) = COIN; % array of 8 objects
 ```
-For each object, define the model parameters, the paradigm and the adaptation data using the [properties](#properties) of the object. The adaptation property should be a vector with one element per trial (use NaN on trials where adaptation was not measured), and the number of adaptation measurements should be the same for all participants (the *n*th average adaptation measurement is the average *n*th adaptation measurement across participants).  
+For each object, define the model parameters, the paradigm and the adaptation data appropriate for the participant using the [properties](#properties) of the object. The adaptation property should be a vector with one element per trial (use NaN on trials where adaptation was not measured), and the number of adaptation measurements should be the same for all participants (the *n*th average adaptation measurement is the average *n*th adaptation measurement across participants).  
 
 After the properties of the object array have been set, call the objective_COIN method:
 ```
