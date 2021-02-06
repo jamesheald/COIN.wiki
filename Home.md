@@ -73,7 +73,7 @@ For a full list of the names of variables that can be stored see [Variable names
 
 ## Plotting internal representations
 
-To plot specific variables or distributions of variables, activate the relevant plot flags in the properties of the class object. If plotting a continuous distribution, also specify the points at which to evaluate the distribution. For example, to plot the distribution of the state of each context and the predicted probabilities:
+To plot specific variables or distributions of variables, activate the relevant plot flags in the [properties](#properties) of the class object. If plotting a continuous distribution, also specify the points at which to evaluate the distribution. For example, to plot the distribution of the state of each context and the predicted probabilities:
 ```
 obj.xPredPlot = true; % plot state | context
 obj.gridX = linspace(-1.5,1.5,500); % points to evaluate state | context at
@@ -81,11 +81,11 @@ obj.cPredPlot = true; % plot the predicted probabilities
 ```
 These properties should be set before calling the run_COIN method so that the variables needed to generate the plots can be stored. For a full list of variables that can be plotted and how to plot them, see the plot flags and plot inputs sections of [Properties](#properties).
 
-After the model has been run, call the plot_COIN method:
+After the model ha run, call the plot_COIN method:
 ```
 P = obj.plot_COIN(S,w);
 ```
-This will generate the requested plots&mdash;a state | context plot and a predicted probabilities plot in this example. The structure P contains the data that is plotted (to see how the data in P is plotted, view the generate_figures method). Note that these plots may take some time to generate, as they require contexts in multiple particles and multiple runs to be relabelled on each trial. Once the contexts have been relabelled, the relevant variables or distributions are averaged across particles and runs. In general, using more runs will result in less variable/noisy results.
+This will generate the requested plots&mdash;a state | context plot and a predicted probabilities plot in this example. The structure P contains the data that is plotted (to see how the data in P is plotted, view the generate_figures method in COIN.m). Note that these plots may take some time to generate, as they require contexts in multiple particles and multiple runs to be relabelled on each trial. Once the contexts have been relabelled, the relevant variables or distributions are averaged across particles and runs. In general, using more runs will result in less variable/noisy results.
 
 ## Fitting the model to data
 
