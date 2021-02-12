@@ -26,16 +26,16 @@ To simulate learning on a simple spontaneous recovery paradigm, define a series 
 ```
 obj.x = [zeros(1,50) ones(1,125) -ones(1,15) NaN(1,150)];
 ```
-Then run the model by calling the run_COIN method on object obj:
+Then run the model by calling the simulate_COIN method on object obj:
 ```
-[S,w] = obj.run_COIN;
+S = obj.simulate_COIN;
 ```
-The adaptation and state feedback (perturbation plus random observation noise) are contained in a cell in S. They can be plotted as follows:
+The adaptation and state feedback (perturbation plus random observation noise) are contained in S.runs{1}. They can be plotted as follows:
 ```
 figure
-plot(S{1}.y,'.')
+plot(S.runs{1}.y,'.')
 hold on
-plot(S{1}.yHat)
+plot(S.runs{1}.yHat)
 legend('state feedback','adaptation')
 ```
 ## Integrating out observation noise
@@ -43,9 +43,9 @@ legend('state feedback','adaptation')
 The actual observation noise that a participant perceives is unknown. Therefore, rather than performing a single run of a simulation conditioned on one particular noise sequence, multiple runs of the simulation can be performed, each conditioned on a different noise sequence. The observation noise can then be integrated out by averaging the value of each variable inferred by the COIN model across runs. To specify the number of runs to perform, use the R property. For example, to perform 2 runs:
 ```
 obj.R = 2;
-[S,w] = obj.run_COIN;
+S = obj.simulate_COIN;
 ```
-S is a cell array with one cell per run and w is vector specifying the relative weight of each run. In this example, each run is assigned an equal weight. However, if adaptation data is passed to the object before running the model, each run will be assigned a weight based on how well it explains the data (see [Inferring internal representations fit to adaptation data](#inferring-internal-representations-of-the-COIN-model-fit-to-adaptation-data)).
+S.runs is a cell array with one cell per run and S.weights is vector specifying the relative weight of each run. In this example, each run is assigned an equal weight. However, if adaptation data is passed to the object before running the model, each run will be assigned a weight based on how well it explains the data (see [Inferring internal representations fit to adaptation data](#inferring-internal-representations-of-the-COIN-model-fit-to-adaptation-data)).
 
 ## Storing variables
 
@@ -53,13 +53,13 @@ Online inference does not require all of the past values of all inferred variabl
 ```
 obj.store = {'k','cFilt'};
 ```
-The store property must be set before calling the run_COIN method. The stored variables are contained in the cell array S and can be analysed after the model has run. For example, to compute the Kalman gain of the context with the highest responsibility:
+The store property must be set before calling the simulate_COIN method. The stored variables are contained in the cell array S and can be analysed after the model has run. For example, to compute the Kalman gain of the context with the highest responsibility:
 ```
 for run = 1:obj.R % loop over runs
     for trial = 1:numel(obj.x) % loop over trials
         for particle = 1:obj.P % loop over particles
-            [~,j] = max(S{run}.cFilt(:,particle,trial));
-            k(trial,run,particle) = S{run}.k(j,particle,trial);
+            [~,j] = max(S.runs{run}.cFilt(:,particle,trial));
+            k(trial,run,particle) = S.runs{run}.k(j,particle,trial);
         end
     end
 end
@@ -67,7 +67,7 @@ end
 Within each run, a simple average across particles can be computed (as all particles within the same run have the same weight), whereas across runs, a weighted average should be computed:
 ```
 figure
-plot(sum(mean(k,3).*w,2))
+plot(sum(mean(k,3).*S.weights,2))
 ```
 For a full list of the names of variables that can be stored see [Variable names](#variable-names).
 
@@ -76,14 +76,15 @@ For a full list of the names of variables that can be stored see [Variable names
 To plot specific variables or distributions of variables, activate the relevant plot flags in the [properties](#properties) of the class object. If plotting a continuous distribution, also specify the points at which to evaluate the distribution. For example, to plot the distribution of the state of each context and the predicted probabilities:
 ```
 obj.xPredPlot = true; % plot state | context
-obj.gridX = linspace(-1.5,1.5,500); % points to evaluate state | context at
+obj.xPredMargPlot = true; % plot state (marginal distribution)
+obj.gridX = linspace(-1.5,1.5,500); % points to evaluate state | context and state at
 obj.cPredPlot = true; % plot the predicted probabilities
 ```
-These properties should be set before calling the run_COIN method so that the variables needed to generate the plots can be stored. For a full list of variables that can be plotted and how to plot them, see the plot flags and plot inputs sections of [Properties](#properties).
+These properties should be set before calling the simulate_COIN method so that the variables needed to generate the plots can be stored. For a full list of variables that can be plotted and how to plot them, see the plot flags and plot inputs sections of [Properties](#properties).
 
 After the model has run, call the plot_COIN method:
 ```
-P = obj.plot_COIN(S,w);
+P = obj.plot_COIN(S);
 ```
 This will generate the requested plots&mdash;a state | context plot and a predicted probabilities plot in this example. The structure P contains the data that is plotted (to see how the data in P is plotted, view the generate_figures method in COIN.m). Note that these plots may take some time to generate, as they require contexts in multiple particles and multiple runs to be relabelled on each trial. Once the contexts have been relabelled, the relevant variables or distributions are averaged across particles and runs. In general, using more runs will result in less variable results.
 
@@ -107,16 +108,16 @@ For code showing how to fit the full COIN model (with sensory cues) to synthetic
 
 ## Inferring internal representations of the COIN model fit to adaptation data
 
-When multiple runs of a simulation are performed using parameters fit to data, each run can be assigned a weight based on how well it explains the data. In general, these weights will not be equal (although they can be, as weights are reset when runs are resampled during particle filtering). To generate a set of weighted runs, set the model parameters to their maximum likelihood estimates, pass the data to the class object via the adaptation property and call the run_COIN method. The resultant weights should be used to compute a weighted average of variables across runs.
+When multiple runs of a simulation are performed using parameters fit to data, each run can be assigned a weight based on how well it explains the data. In general, these weights will not be equal (although they can be, as weights are reset when runs are resampled during particle filtering). To generate a set of weighted runs, set the model parameters to their maximum likelihood estimates, pass the data to the class object via the adaptation property and call the simulate_COIN method. The resultant weights should be used to compute a weighted average of variables across runs.
 
 ## Parallel computing
 
 The time it takes to execute multiple runs in series (using a for loop) can be prohibitively long if the number of runs is large. To execute multiple runs in parallel (e.g., across different CPU cores on a computer cluster), specify the maximum number of CPU cores that are available using the maxCores property. The default setting of maxCores is 0, which executes multiple runs in series. 
 
-Parallel computing can be used with the run_COIN (running the model) and objective_COIN (fitting the model) methods but not with the plot_COIN method (plotting the internal representations).
+Parallel computing can be used with the simulate_COIN (running the model) and objective_COIN (fitting the model) methods but not with the plot_COIN method (plotting the internal representations).
 
 ## Properties
-Below is a list of all the properties of the COIN class. A brief description of each property is provided. The default "essential parameters" were fit to the average spontaneous and evoked recovery data sets in [Heald et al. (2020)](https://www.biorxiv.org/content/10.1101/2020.11.23.394320v1) (see Table S1).
+Below is a list of all the properties of the COIN class. A brief description of each property is provided.
 ```
 % model implementation
 P = 100                                   % number of particles
