@@ -116,7 +116,7 @@ The time it takes to execute multiple runs in series (using a for loop) can be p
 Parallel computing can be used with the run_COIN (running the model) and objective_COIN (fitting the model) methods but not with the plot_COIN method (plotting the internal representations).
 
 ## Properties
-Below is a list of all the properties of the COIN class. A brief description of each property is provided.
+Below is a list of all the properties of the COIN class. A brief description of each property is provided. The default "essential parameters" were fit to the average spontaneous and evoked recovery data sets in [Heald et al. (2020)](https://www.biorxiv.org/content/10.1101/2020.11.23.394320v1) (see Table S1).
 ```
 % model implementation
 P = 100                                   % number of particles
