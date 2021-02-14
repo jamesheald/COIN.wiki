@@ -12,13 +12,13 @@
 
 ## The COIN class
 
-The COIN model is implemented as a class in MATLAB called COIN. An object of the class can be created by calling the class name:
+The COIN model is implemented as a [class in MATLAB](https://www.mathworks.com/help/matlab/matlab_oop/create-a-simple-class.html) called COIN. An object of the class can be created by calling the class name:
 ```
 obj = COIN
 ```
 This object has properties that define the model (e.g., model parameters) and the paradigm (e.g., perturbations, sensory cues). Some properties have default values (set at the top of COIN.m), which can be overwritten. Data in properties can be operated on by methods (functions) of the class. 
 
-For a full list of properties, call ```help COIN``` (see 'PROPERTIES' section). 
+For a full list of properties of the COIN class, call ```help COIN``` (see 'PROPERTIES' section). 
 
 ## Running the model
 
@@ -76,7 +76,7 @@ Note that some variables are stored before particles are resampled so that they 
 
 ## Plotting internal representations
 
-To plot specific variables or distributions of variables, activate the relevant flags in the properties of the class object. If plotting a continuous distribution, specify the points at which to evaluate the distribution. For example, to plot the distribution of the state of each context and the predicted probabilities:
+To plot specific variables or distributions of variables, activate the relevant flags in the properties of the class object. If plotting a continuous distribution, also specify the points at which to evaluate the distribution. For example, to plot the distribution of the state of each context and the predicted probabilities:
 ```
 obj.plot_state_given_context = true;
 obj.state_values = linspace(-1.5,1.5,500); % values to evaluate state | context at
@@ -92,28 +92,28 @@ This will generate the requested plots&mdash;a state | context plot and a predic
 
 ## Fitting the model to data
 
-The COIN model can be fit either to an individual participants’ data or to the average data of a group of participants. Here, the group case is presented, as an individual participant is a special case of a group with 1 member.
+The COIN model can be fit either to an individual participants’ data or to the average data of a group of participants. Here, the group case is considered, as an individual participant is a special case of a group with 1 member.
 
 The COIN model is fit to data by finding the parameters that minimise the negative log of the likelihood function. To calculate the negative log-likelihood, create an object array with one object per participant: 
 ```
 obj(1,8) = COIN; % array of 8 objects for a group of 8 participants
 ```
-For each object, define the model parameters, the paradigm and the adaptation data appropriate for the corresponding participant using the [properties](#properties) of the object. The adaptation property should be a vector with one element per trial (use NaN on trials where adaptation was not measured), and the number of adaptation measurements should be the same for all participants (the *n*th average adaptation measurement is the average *n*th adaptation measurement across participants).  
+For each object, define the model parameters, the paradigm and the adaptation data of the participant using the properties of the object. The adaptation property should be a vector with one element per trial (use NaN on trials where adaptation was not measured). Moreover, the number of adaptation measurements should be the same for all participants (the *n*th average adaptation measurement is the average *n*th adaptation measurement across participants).  
 
 After the properties of the object array have been set, call the objective_COIN method:
 ```
 negativeLogLikelihood = obj.objective_COIN;
 ```
-This returns a stochastic estimate of the negative log-likelihood, which can be passed to an optimiser. The estimate is stochastic because it is calculated from simulations that are conditioned on random observation noise. To aid parameter optimisation, the variance of the estimate can be reduced by increasing the number of runs using the runs property (this is best done in conjunction with [parallel computing](#parallel-computing) to avoid long runtimes). An optimiser that can handle a stochastic objective function should also be used (e.g., [BADS](https://github.com/lacerbi/bads)).
+This returns a stochastic estimate of the negative log-likelihood, which can be passed to an optimiser. The estimate is stochastic because it is calculated from simulations that are conditioned on random observation noise. To aid parameter optimisation, the variance of the estimate can be reduced by increasing the number of runs using the 'runs' property (this is best done in conjunction with [parallel computing](#parallel-computing) to avoid excessive runtimes). An optimiser that can handle a stochastic objective function should be used (e.g., [BADS](https://github.com/lacerbi/bads)).
 
-For code showing how to fit the full COIN model (with sensory cues) to synthetic data using BADS, see [fit_model_to_data.m](https://github.com/jamesheald/COIN/blob/main/examples/fit_model_to_data.m) (requires installation of BADS).
+To see how to fit the full COIN model (i.e. including sensory cues) to synthetic data using BADS, see [fit_model_to_data.m](https://github.com/jamesheald/COIN/blob/main/examples/fit_model_to_data.m) (note that this requires installation of BADS).
 
 ## Inferring internal representations of the COIN model fit to adaptation data
 
-When multiple runs of a simulation are performed using parameters fit to data, each run can be assigned a weight based on how well it explains the data. In general, these weights will not be equal (although they can be, as weights are reset when runs are resampled during particle filtering). To generate a set of weighted runs, set the model parameters to their maximum likelihood estimates, pass the data to the class object via the adaptation property and call the simulate_COIN method. The resultant weights should be used to compute a weighted average of variables across runs.
+When multiple runs of a simulation are executed using parameters fit to data, each run can be assigned a weight based on how well it explains the data. In general, these weights will not be equal (although they can be, as weights are reset when runs are resampled during particle filtering). To generate a set of weighted runs, set the model parameters to their maximum likelihood estimates, pass the data to the class object via the adaptation property and call the simulate_COIN method. The resultant weights should be used to compute a weighted average of variables across runs.
 
 ## Parallel computing
 
 The time it takes to execute multiple runs in series (using a for loop) can be prohibitively long if the number of runs is large. To execute multiple runs in parallel (e.g., across different CPU cores on a computer cluster), specify the maximum number of CPU cores that are available using the maxCores property. The default setting of maxCores is 0, which executes multiple runs in series. 
 
-Parallel computing can be used with the simulate_COIN (running the model) and objective_COIN (fitting the model) methods but not with the plot_COIN method (plotting the internal representations).
+Parallel computing can be used with the simulate_COIN and objective_COIN methods but not with the plot_COIN method.
