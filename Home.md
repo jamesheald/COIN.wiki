@@ -1,7 +1,7 @@
 # COIN: wiki
 
 ## Table of contents
-- [The COIN model class](#the-COIN-model-class)
+- [The COIN class](#the-COIN-class)
 - [Running the model](#running-the-model)
 - [Integrating out observation noise](#integrating-out-observation-noise)
 - [Storing variables](#storing-variables)
@@ -12,11 +12,11 @@
 - [Properties](#properties)
 - [Variable names](#variable-names)
 
-## The COIN model class
+## The COIN class
 
-The COIN model is implemented as a class in MATLAB. An object of the class can be created by calling
+The COIN model is implemented as a class in MATLAB called COIN. An object of the class can be created by calling the class name:
 ```
-obj = COIN;
+obj = COIN
 ```
 This object has [properties](#properties) that define the model (e.g., model parameters) and the paradigm (e.g., perturbations, sensory cues). Some properties have default values, which can be overwritten. Data in properties can be operated on by methods (functions) of the class.
 
@@ -68,6 +68,7 @@ Within each run, a simple average across particles can be computed (as all parti
 ```
 figure
 plot(sum(mean(k,3).*S.weights,2))
+ylabel('Kalman gain of the context with the highest responsibility')
 ```
 For a full list of the names of variables that can be stored see [Variable names](#variable-names).
 
@@ -86,7 +87,7 @@ After the model has run, call the plot_COIN method:
 ```
 P = obj.plot_COIN(S);
 ```
-This will generate the requested plots&mdash;a state | context plot and a predicted probabilities plot in this example. The structure P contains the data that is plotted (to see how the data in P is plotted, view the generate_figures method in COIN.m). Note that these plots may take some time to generate, as they require contexts in multiple particles and multiple runs to be relabelled on each trial. Once the contexts have been relabelled, the relevant variables or distributions are averaged across particles and runs. In general, using more runs will result in less variable results.
+This will generate the requested plots&mdash;a state | context plot and a predicted probabilities plot in this example. The structure P contains the data that is plotted (to see how the data in P is plotted, view the generate_figures method in COIN.m). Note that these plots may take some time to generate, as they require contexts to be relabelled in multiple particles and multiple runs on each trial. Once the contexts have been relabelled, the relevant variables or distributions are averaged across particles and runs. In general, using more runs will result in less variable results.
 
 ## Fitting the model to data
 
