@@ -76,10 +76,9 @@ For a full list of the names of variables that can be stored see [Variable names
 
 To plot specific variables or distributions of variables, activate the relevant plot flags in the [properties](#properties) of the class object. If plotting a continuous distribution, also specify the points at which to evaluate the distribution. For example, to plot the distribution of the state of each context and the predicted probabilities:
 ```
-obj.xPredPlot = true; % plot state | context
-obj.xPredMargPlot = true; % plot state (marginal distribution)
-obj.gridX = linspace(-1.5,1.5,500); % points to evaluate state | context and state at
-obj.cPredPlot = true; % plot the predicted probabilities
+obj.plot_state_given_context = true; % plot state | context
+obj.state_values = linspace(-1.5,1.5,500); % points to evaluate state | context and state at
+obj.plot_predicted_probabilities = true; % plot the predicted probabilities
 ```
 These properties should be set before calling the simulate_COIN method so that the variables needed to generate the plots can be stored. For a full list of variables that can be plotted and how to plot them, see the plot flags and plot inputs sections of [Properties](#properties).
 
