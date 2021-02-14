@@ -53,7 +53,7 @@ Online inference does not require all of the past values of all inferred variabl
 ```
 obj.store = {'k','cFilt'};
 ```
-The store property must be set before calling the simulate_COIN method. The stored variables are contained in the cell array S and can be analysed after the model has run. For example, to compute the Kalman gain of the context with the highest responsibility:
+The store property must be set before calling the simulate_COIN method. The stored variables are contained in the cell array S and can be analysed after the model has run. For example, to compute the Kalman gain of the context with the highest responsibility (c<sup>*</sup>):
 ```
 for run = 1:obj.runs % loop over runs
     for trial = 1:numel(obj.perturbations) % loop over trials
