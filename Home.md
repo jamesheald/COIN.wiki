@@ -55,9 +55,9 @@ obj.store = {'k','cFilt'};
 ```
 The store property must be set before calling the simulate_COIN method. The stored variables are contained in the cell array S and can be analysed after the model has run. For example, to compute the Kalman gain of the context with the highest responsibility:
 ```
-for run = 1:saving.runs % loop over runs
-    for trial = 1:numel(saving.perturbations) % loop over trials
-        for particle = 1:saving.particles % loop over particles
+for run = 1:obj.runs % loop over runs
+    for trial = 1:numel(obj.perturbations) % loop over trials
+        for particle = 1:obj.particles % loop over particles
             [~,j] = max(S.runs{run}.cFilt(:,particle,trial));
             Kalman_gain(trial,run,particle) = S.runs{run}.k(j,particle,trial);
         end
@@ -67,8 +67,8 @@ end
 Within each run, a simple average across particles can be computed (as all particles within the same run have the same weight), whereas across runs, a weighted average should be computed:
 ```
 figure
-plot(sum(mean(k,3).*S.weights,2))
-ylabel('Kalman gain of the context with the highest responsibility')
+plot(sum(mean(Kalman_gain,3).*S.weights,2))
+ylabel('Kalman gain | c^*')
 ```
 For a full list of the names of variables that can be stored see [Variable names](#variable-names).
 
