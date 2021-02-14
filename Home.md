@@ -24,7 +24,7 @@ This object has [properties](#properties) that define the model (e.g., model par
 
 To simulate learning on a simple spontaneous recovery paradigm, define a series of perturbations (use NaN to indicate a channel trial):
 ```
-obj.x = [zeros(1,50) ones(1,125) -ones(1,15) NaN(1,150)];
+obj.perturbations = [zeros(1,50) ones(1,125) -ones(1,15) NaN(1,150)];
 ```
 Then run the model by calling the simulate_COIN method on object obj:
 ```
@@ -42,7 +42,7 @@ legend('state feedback','adaptation')
 
 The actual observation noise that a participant perceives is unknown. Therefore, rather than performing a single run of a simulation conditioned on one particular noise sequence, multiple runs of the simulation can be performed, each conditioned on a different noise sequence. The observation noise can then be integrated out by averaging the value of each variable inferred by the COIN model across runs. To specify the number of runs to perform, use the R property. For example, to perform 2 runs:
 ```
-obj.R = 2;
+obj.runs = 2;
 S = obj.simulate_COIN;
 ```
 S.runs is a cell array with one cell per run and S.weights is vector specifying the relative weight of each run. In this example, each run is assigned an equal weight. However, if adaptation data is passed to the object before running the model, each run will be assigned a weight based on how well it explains the data (see [Inferring internal representations fit to adaptation data](#inferring-internal-representations-of-the-COIN-model-fit-to-adaptation-data)).
