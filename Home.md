@@ -106,7 +106,7 @@ negativeLogLikelihood = obj.objective_COIN;
 ```
 This returns a stochastic estimate of the negative log-likelihood, which can be passed to an optimiser. The estimate is stochastic because it is calculated from simulations that are conditioned on random observation noise. To aid parameter optimisation, the variance of the estimate can be reduced by increasing the number of runs using the 'runs' property (this is best done in conjunction with [parallel computing](#parallel-computing) to avoid excessive runtimes). An optimiser that can handle a stochastic objective function should be used (e.g., [BADS](https://github.com/lacerbi/bads)).
 
-Note that to fit the model to multiple paradigms simultaneously (e.g., spontaneous and evoked recovery), the negative log-likelihood should be calculated for each paradigm separately and then summed - the sum should be passed to an optimiser. 
+Note that to fit the model to multiple paradigms simultaneously (e.g., spontaneous and evoked recovery), the negative log-likelihood should be calculated for each paradigm separately and then summed - this sum should be passed to an optimiser. 
 
 To see how to fit the full COIN model (i.e. including sensory cues) to synthetic data using BADS, see [fit_model_to_data.m](https://github.com/jamesheald/COIN/blob/main/examples/fit_model_to_data.m) (note that this requires installation of BADS).
 
