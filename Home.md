@@ -49,7 +49,7 @@ S.runs is a cell array with one cell per run and S.weights is vector specifying 
 
 ## Storing variables
 
-Online inference does not require all of the past values of all inferred variables to be stored in memory. Therefore, to reduce memory requirements, the past values of variables are only stored in memory if they are needed for later analysis (the adaptation and state feedback variables are the only exceptions to this rule, as they are always stored). To store the values of particular variables on all trials, add the names of these variables to the store property. For example, to store the Kalman gains and responsibilities, define store as
+Online inference does not require all of the past values of all inferred variables to be stored in memory. Therefore, to reduce memory requirements, the past values of variables are only stored in memory if they are needed for later analysis (the adaptation and state feedback variables are the only exceptions to this, as they are always stored). To store the values of particular variables on all trials, add the names of these variables to the store property. For example, to store the Kalman gains and responsibilities, define store as
 ```
 obj.store = {'k','cFilt'};
 ```
@@ -72,7 +72,7 @@ figure
 plot(sum(mean(Kalman_gain,3).*S.weights,2))
 ylabel('Kalman gain | c^*')
 ```
-Note that some variables are stored before particles are resampled so that they do not depend on the state feedback. Care should be taken if these variables are analysed in conjunction with other variables that are stored after particles are resampled (the indices of resampled particles may need to be taken into account). For example, to compute the predicted state of the context c<sup>*</sup> with the highest responsibility:
+Note that some variables are stored before particles are resampled so that they do not depend on the state feedback. Care should be taken if these variables are analysed in conjunction with other variables that are stored after particles are resampled (the indices of resampled particles may need to be taken into account). For example, to compute the predicted state (stored before resampling) of the context c<sup>*</sup> with the highest responsibility (stored after resampling):
 
 ## Plotting internal representations
 
