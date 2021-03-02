@@ -88,11 +88,11 @@ After the model has run, call the plot_COIN method:
 ```
 P = obj.plot_COIN(S);
 ```
-This will generate the requested plots&mdash;a state | context plot and a predicted probabilities plot in this example. The structure P contains the data that is plotted (to see how the data in P is plotted, view the generate_figures method in COIN.m). Note that these plots may take some time to generate, as they require contexts to be relabelled in multiple particles and multiple runs on each trial. Once the contexts have been relabelled, the relevant variables or distributions are averaged across particles and runs. In general, using more runs will result in less variable results.
+This will generate the requested plots&mdash;a state | context plot and a predicted probabilities plot in this example. The structure P contains the data that is plotted (to see how the data in P is plotted, view the generate_figures method in COIN.m). Note that these plots may take some time to generate, as they require contexts to be relabelled in multiple particles and multiple runs on each trial. Once the contexts have been relabelled, the relevant variables or distributions are averaged across particles and runs. In general, using more runs will result in cleaner, less variable results.
 
 ## Fitting the model to data
 
-The COIN model can be fit either to an individual participants’ data or to the average data of a group of participants. Here, the group case is considered, as an individual participant is a special case of a group with 1 member.
+The COIN model can be fit either to the data of an individual participant or to the average data of a group of participants. Here, the group case is considered, as an individual participant is a special case of a group with 1 member.
 
 The COIN model is fit to data by finding the parameters that minimise the negative log of the likelihood function. To calculate the negative log-likelihood, create an object array with one object per participant: 
 ```
@@ -108,14 +108,12 @@ This returns a stochastic estimate of the negative log-likelihood, which can be 
 
 Note that to fit the model to multiple paradigms simultaneously (e.g., spontaneous and evoked recovery), the negative log-likelihood should be calculated for each paradigm separately and then summed - this sum should be passed to an optimiser. 
 
-To see how to fit the full COIN model (i.e. including sensory cues) to synthetic data using BADS, see [fit_model_to_data.m](https://github.com/jamesheald/COIN/blob/main/examples/fit_model_to_data.m) (note that this requires installation of BADS).
+To see how to fit the full COIN model (i.e., including sensory cues) to synthetic data using BADS, see [fit_model_to_data.m](https://github.com/jamesheald/COIN/blob/main/examples/fit_model_to_data.m) (note that this requires installation of BADS).
 
 ## Inferring internal representations of the COIN model fit to adaptation data
 
-When multiple runs of a simulation are executed using parameters fit to data, each run can be assigned a weight based on how well it explains the data. In general, these weights will not be equal (although they can be, as weights are reset when runs are resampled during particle filtering). To generate a set of weighted runs, set the model parameters to their maximum likelihood estimates, pass the data to the class object via the adaptation property and call the simulate_COIN method. The resultant weights should be used to compute a weighted average of variables across runs.
+When multiple runs of a simulation are executed using parameters fit to data, each run can be assigned a weight based on how well it explains the data. In general, these weights will not be equal (although they can be, as weights are reset when runs are resampled during particle filtering). To generate a set of weighted runs, set the model parameters to their maximum likelihood estimates, pass the data to the class object via the adaptation property and call the simulate_COIN method. The resultant weights should be used to compute a weighted average of variables across runs (as in [Analysing stored variables](#analysing-stored-variables))
 
 ## Parallel computing
 
-The time it takes to execute multiple runs in series (using a for loop) can be prohibitively long if the number of runs is large. To execute multiple runs in parallel (e.g., across different CPU cores on a computer cluster), specify the maximum number of CPU cores that are available using the maxCores property. The default setting of maxCores is 0, which executes multiple runs in series. 
-
-Parallel computing can be used with the simulate_COIN and objective_COIN methods but not with the plot_COIN method.
+The time it takes to execute multiple runs in series (using a for loop) can be prohibitively long if the number of runs is large. To execute multiple runs in parallel (e.g., across different CPU cores on a computer cluster), specify the maximum number of CPU cores available using the maxCores property. The default setting of maxCores is 0, which executes multiple runs in series. Parallel computing can be used with the simulate_COIN and objective_COIN methods but not with the plot_COIN method.
