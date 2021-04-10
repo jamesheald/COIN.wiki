@@ -16,7 +16,7 @@ The COIN model is implemented as a [class in MATLAB](https://www.mathworks.com/h
 ```
 obj = COIN
 ```
-This object has properties that define the model (e.g., model parameters) and the paradigm (e.g., perturbations, sensory cues). Some properties have default values (set at the top of COIN.m), which can be overwritten. Data in properties can be operated on by methods (functions) of the class. 
+This object has properties that define the model (e.g., model parameters) and the paradigm (e.g., perturbations, sensory cues). Some properties have default values (set at the top of COIN.m). These default values can be overwritten. Data stored in properties can be operated on by methods (functions) of the class. 
 
 For a full list of properties of the COIN class, call ```help COIN``` (see 'PROPERTIES' section). 
 
@@ -40,7 +40,7 @@ legend('state feedback','adaptation')
 ```
 ## Integrating out observation noise
 
-The actual observation noise that a participant perceives is unknown. Therefore, rather than performing a single run of a simulation conditioned on one particular noise sequence, multiple runs of the simulation can be performed, each conditioned on a different noise sequence. The observation noise can then be integrated out by averaging each variable inferred by the COIN model across runs. To specify the number of runs to perform, use the 'runs' property. For example, to perform 2 runs:
+The actual observation noise that a participant perceives is unknown. Therefore, rather than performing a single run of a simulation conditioned on one particular noise sequence, multiple runs of the simulation can be performed, each conditioned on a different noise sequence. The observation noise can then be integrated out by averaging inferences across runs. Use the 'runs' property to specify the number of runs to perform. For example, to perform 2 runs:
 ```
 obj.runs = 2;
 S = obj.simulate_COIN;
@@ -98,17 +98,17 @@ The COIN model is fit to data by finding the parameters that minimise the negati
 ```
 obj(1,8) = COIN; % array of 8 objects for a group of 8 participants
 ```
-For each object, define the model parameters, the paradigm and the adaptation data of the participant using the properties of the object. The adaptation property should be a vector with one element per trial (use NaN on trials where adaptation was not measured). Moreover, the number of adaptation measurements should be the same for all participants (the *n*th average adaptation measurement is the average *n*th adaptation measurement across participants).  
+For each object, define the model parameters, the paradigm (perturbations and, if applicable, cues) and the adaptation data of the participant using the properties of the object. The adaptation property should be a vector with one element per trial (use NaN on trials where adaptation was not measured). Note that the number of adaptation measurements should be the same for all participants (the *n*th average adaptation measurement is calculated as the average *n*th adaptation measurement across participants).  
 
 After the properties of the object array have been set, call the objective_COIN method:
 ```
-negativeLogLikelihood = obj.objective_COIN;
+negative_log_likelihood = obj.objective_COIN;
 ```
 This returns a stochastic estimate of the negative log-likelihood, which can be passed to an optimiser. The estimate is stochastic because it is calculated from simulations that are conditioned on random observation noise. To aid parameter optimisation, the variance of the estimate can be reduced by increasing the number of runs using the 'runs' property (this is best done in conjunction with [parallel computing](#parallel-computing) to avoid excessive runtimes). An optimiser that can handle a stochastic objective function should be used (e.g., [BADS](https://github.com/lacerbi/bads)).
 
-Note that to fit the model to multiple paradigms simultaneously (e.g., spontaneous and evoked recovery), the negative log-likelihood should be calculated for each paradigm separately and then summed - this sum should be passed to an optimiser. 
+Note that to fit the model to multiple paradigms simultaneously (e.g., spontaneous and evoked recovery), the negative log-likelihood should be calculated for each paradigm separately and their sum passed to the optimiser. 
 
-To see how to fit the full COIN model (i.e., including sensory cues) to synthetic data using BADS, see [fit_model_to_data.m](https://github.com/jamesheald/COIN/blob/main/examples/fit_model_to_data.m) (note that this requires installation of BADS).
+To see how to fit the COIN model to synthetic force-field adaptation data with sensory cues, see [fit_model_to_data.m](https://github.com/jamesheald/COIN/blob/main/examples/fit_model_to_data.m) (note that this example requires installation of [BADS](https://github.com/lacerbi/bads)).
 
 ## Inferring internal representations of the COIN model fit to adaptation data
 
