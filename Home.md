@@ -72,7 +72,7 @@ figure
 plot(sum(mean(Kalman_gain,3).*S.weights,2))
 ylabel('Kalman gain | c^*')
 ```
-Note that some variables are stored before particles are resampled so that they do not depend on the state feedback. Care should be taken if these variables are analysed in conjunction with other variables that are stored after particles are resampled (the indices of resampled particles may need to be taken into account). For example, to compute the predicted state (stored before resampling) of the context c<sup>*</sup> with the highest responsibility (stored after resampling):
+<!--Note that some variables are stored before particles are resampled so that they do not depend on the state feedback. Care should be taken if these variables are analysed in conjunction with other variables that are stored after particles are resampled (the indices of resampled particles may need to be taken into account). For example, to compute the predicted state (stored before resampling) of the context c<sup>*</sup> with the highest responsibility (stored after resampling):-->
 
 ## Plotting internal representations
 
