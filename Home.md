@@ -116,4 +116,6 @@ When multiple runs of a simulation are executed using parameters fit to data, ea
 
 ## Parallel computing
 
-The time it takes to execute multiple runs in series (using a for loop) can be prohibitively long if the number of runs is large. To execute multiple runs in parallel (e.g., across different CPU cores on a computer cluster), specify the maximum number of CPU cores available using the maxCores property. The default setting of maxCores is 0, which executes multiple runs in series. Parallel computing can be used with the simulate_COIN and objective_COIN methods but not with the plot_COIN method.
+The time it takes to execute multiple runs in series (e.g. using a for loop) can be prohibitively long if the number of runs is large, as computation scales linearly with the number of runs. Therefore, in practice, it is advisable to use the smallest number of runs that achieves desired performance. In addition, runtime can be reduced by executing multiple runs in parallel (e.g., across different CPU cores on a computer cluster). To execute multiple runs in parallel, specify the maximum number of CPU cores available using the maxCores property. The default setting of maxCores is 0, which executes multiple runs in series. 
+
+Parallel computing is utilised by the simulate_COIN and objective_COIN methods but not with the plot_COIN method.
