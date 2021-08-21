@@ -46,6 +46,8 @@ S = obj.simulate_COIN;
 ```
 S.runs is a cell array with one cell per run and S.weights is a vector specifying the relative weight of each run. In this example, each run is assigned an equal weight as no adaptation data was passed to the object. However, if adaptation data is passed to the object before running the model, each run will be assigned a weight based on the likelihood of the adaptation data for that run. In general, these weights will not be equal (although they can be, as weights are reset whenever runs are resampled during particle filtering). To generate a set of weighted runs, set the model parameters to their maximum likelihood estimates (the model should be fit to the adaptation data first), pass the adaptation data to the class object via the adaptation property and call the simulate_COIN method. The resultant weights should be used to compute a weighted average of the inferred variables across runs (as in [Analysing stored variables](#analysing-stored-variables)).
 
+Note that the runtime scales linearly with the number of runs as each run is executed in series (by default). To reduce the runtime by executing multiple runs in parallel see [Parallel computing](#parallel-computing).
+
 ## Storing variables
 
 Online inference does not require all of the past values of all inferred variables to be stored in memory. Therefore, to reduce memory requirements, the past values of variables are only stored in memory if they are needed for later analysis (the adaptation and state feedback variables are the only exceptions to this, as they are always stored). To store the values of particular variables on all trials, add the names of these variables to the store property. For example, to store the Kalman gains and responsibilities, define store as
@@ -103,7 +105,7 @@ After the properties of the object array have been set, call the objective_COIN 
 ```
 negative_log_likelihood = obj.objective_COIN;
 ```
-This returns a stochastic estimate of the negative log-likelihood, which can be passed to an optimiser. The estimate is stochastic because it is calculated from simulations that are conditioned on random observation noise. To aid parameter optimisation, the variance of the estimate can be reduced by increasing the number of runs using the 'runs' property (this is best done in conjunction with [parallel computing](#parallel-computing) to avoid excessive runtimes). An optimiser that can handle a stochastic objective function should be used (e.g., [BADS](https://github.com/lacerbi/bads)).
+This returns a stochastic estimate of the negative log-likelihood, which can be passed to an optimiser. The estimate is stochastic because it is calculated from simulations that are conditioned on random observation noise. To aid parameter optimisation, the variance of the estimate can be reduced by increasing the number of runs using the 'runs' property (see [Integrating out observation noise](#integrating-out-observation-noise)). This is best done in conjunction with [parallel computing](#parallel-computing) to avoid excessive runtimes. An optimiser that can handle a stochastic objective function should be used (e.g., [BADS](https://github.com/lacerbi/bads)).
 
 Note that to fit the model to multiple paradigms simultaneously (e.g., spontaneous and evoked recovery), the negative log-likelihood should be calculated for each paradigm separately and their sum passed to the optimiser. 
 
