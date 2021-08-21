@@ -6,7 +6,6 @@
 - [Integrating out observation noise](#integrating-out-observation-noise)
 - [Storing variables](#storing-variables)
 - [Plotting internal representations](#plotting-internal-representations)
-- [Inferring internal representations of the COIN model fit to adaptation data](#inferring-internal-representations-of-the-COIN-model-fit-to-adaptation-data)
 - [Fitting the model to data](#fitting-the-model-to-data)
 - [Parallel computing](#parallel-computing)
 
@@ -40,12 +39,12 @@ legend('state feedback','adaptation')
 ```
 ## Integrating out observation noise
 
-The actual observation noise that a participant perceives is unknown. Therefore, rather than performing a single run of a simulation conditioned on one particular noise sequence, multiple runs of the simulation can be performed, each conditioned on a different noise sequence. The observation noise can then be integrated out by averaging inferences across runs. Use the 'runs' property to specify the number of runs to perform. For example, to perform 2 runs:
+The actual observation noise (and thus state feedback) that a participant perceives is hidden from the perspective of the experimenter. Therefore, rather than perform one run of a simulation, conditioned on one particular state feedback sequence, multiple runs of a simulation can be performed, each conditioned on a different state feedback sequence (sampled from the prior). The state feedback can then be integrated out by computing a weighted average of the runs, with each run assigned a weight based on the likelihood of the adaptation data of the participant (if available). Formally, this corresponds to approximating the expected value of a function of the state feedback (e.g. the inferences made by the COIN model) using importance sampling. Use the 'runs' property to specify the number of runs to perform. For example, to perform 2 runs:
 ```
 obj.runs = 2;
 S = obj.simulate_COIN;
 ```
-S.runs is a cell array with one cell per run and S.weights is vector specifying the relative weight of each run. In this example, each run is assigned an equal weight. However, if adaptation data is passed to the object before running the model, each run will be assigned a weight based on how well it explains the data (see [Inferring internal representations fit to adaptation data](#inferring-internal-representations-of-the-COIN-model-fit-to-adaptation-data)).
+S.runs is a cell array with one cell per run and S.weights is a vector specifying the relative weight of each run. In this example, each run is assigned an equal weight as no adaptation data was passed to the object. However, if adaptation data is passed to the object before running the model, each run will be assigned a weight based on the likelihood of the adaptation data for that run. In general, these weights will not be equal (although they can be, as weights are reset whenever runs are resampled during particle filtering). To generate a set of weighted runs, set the model parameters to their maximum likelihood estimates (the model should be fit to the adaptation data first), pass the adaptation data to the class object via the adaptation property and call the simulate_COIN method. The resultant weights should be used to compute a weighted average of the inferred variables across runs (as in [Analysing stored variables](#analysing-stored-variables)).
 
 ## Storing variables
 
@@ -109,10 +108,6 @@ This returns a stochastic estimate of the negative log-likelihood, which can be 
 Note that to fit the model to multiple paradigms simultaneously (e.g., spontaneous and evoked recovery), the negative log-likelihood should be calculated for each paradigm separately and their sum passed to the optimiser. 
 
 To see how to fit the COIN model to synthetic force-field adaptation data with sensory cues, see [fit_model_to_data.m](https://github.com/jamesheald/COIN/blob/main/examples/fit_model_to_data.m) (note that this example requires installation of [BADS](https://github.com/lacerbi/bads)).
-
-## Inferring internal representations of the COIN model fit to adaptation data
-
-When multiple runs of a simulation are executed using parameters fit to data, each run can be assigned a weight based on how well it explains the data. In general, these weights will not be equal (although they can be, as weights are reset when runs are resampled during particle filtering). To generate a set of weighted runs, set the model parameters to their maximum likelihood estimates, pass the data to the class object via the adaptation property and call the simulate_COIN method. The resultant weights should be used to compute a weighted average of variables across runs (as in [Analysing stored variables](#analysing-stored-variables))
 
 ## Parallel computing
 
