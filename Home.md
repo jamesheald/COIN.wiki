@@ -4,9 +4,9 @@
 - [The COIN class](#the-COIN-class)
 - [Running a COIN model simulation](#running-a-COIN-model-simulation)
 - [Performing multiple runs of a COIN model simulation](#performing-multiple-runs-of-a-COIN-model-simulation)
-- [Storing inferred variables](#storing-inferred-variables)
+- [Storing variables](#storing-variables)
 - [Integrating over particles and runs](#integrating-over-particles-and-runs)
-- [Plotting inferred variables](#plotting-inferred-variables)
+- [Plotting variables](#plotting-variables)
 - [Fitting the model to data](#fitting-the-model-to-data)
 - [Parallel computing](#parallel-computing)
 
@@ -53,7 +53,7 @@ The state feedback can then be integrated out by computing a weighted average of
 
 Note that the model runtime scales linearly with the number of runs, as each run is executed in series (by default). To execute multiple runs in parallel and thus reduce the runtime see [Parallel computing](#parallel-computing).
 
-## Storing inferred variables
+## Storing variables
 
 Inference in the COIN model is performed in an online manner by recursively updating the most recent value of each inferred variable. Hence, to run a simulation, the full trial-by-trial sequence of each inferred variable does not need to be stored in memory. Therefore, to reduce memory requirements, the full sequence of each variable is only stored in memory if a request is made to do so. The state feedback and adaptation variables are the only exceptions to this, as they are stored in memory as standard and are provided as part of the basic model output. To store the full trial-by-trial sequence of one or more variables, add the names of these variables to the store property. For example, to store the Kalman gains (named 'k') and responsibilities (named ‘cFilt’), call:
 ```
@@ -88,7 +88,7 @@ ylabel('Kalman gain | c^*')
 ```
 <!--Note that some variables are stored before particles are resampled so that they do not depend on the state feedback. Care should be taken if these variables are analysed in conjunction with other variables that are stored after particles are resampled (the indices of resampled particles may need to be taken into account). For example, to compute the predicted state (stored before resampling) of the context c<sup>*</sup> with the highest responsibility (stored after resampling):-->
 
-## Plotting inferred variables
+## Plotting variables
 
 The distributions or expected values of the main variables inferred by the COIN model can be plotted by activating the relevant properties of the class object. For a full list of inferred variables that can be plotted and how to plot them, call ```help COIN``` and see the 'plot flags' and 'plot inputs' subsections of the 'PROPERTIES' section. As an example, to plot the predicted state distribution for each context and the predicted probabilities, call:
 ```
