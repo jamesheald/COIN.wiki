@@ -9,7 +9,6 @@
 - [Plotting variables](#plotting-variables)
 - [Fitting the parameters of the COIN model to data](#fitting-the-parameters-of-the-COIN-model-to-data)
 - [Parallel computing](#parallel-computing)
-- [Adaptation data format](#adaptation-data-format)
 
 ## The COIN class
 
@@ -43,7 +42,7 @@ Note that the state feedback observations are generated randomly within the simu
 
 ## Performing multiple runs of a COIN model simulation
 
-Multiple calls to the simulate_COIN method will produce different results (even for the same parameters and perturbation sequence), as inference in the COIN model depends on state feedback that is generated randomly within the simulate_COIN method. To produce consistent results that are independent of the state feedback, multiple runs of a simulation can be performed, each conditioned on a different state feedback sequence, and the results averaged across runs. In general, averaging across more runs will produce cleaner, less variable results.
+Multiple calls to the simulate_COIN method will produce different results (even for the same parameters and perturbation sequence), as inference in the COIN model depends on state feedback that is generated randomly within the simulate_COIN method. To produce consistent results that are independent of the state feedback, multiple runs of a simulation can be performed, each conditioned on a different state feedback sequence, with the results averaged across runs. In general, averaging across more runs will produce cleaner, less variable results.
 
 To specify the number of runs to perform, use the 'runs' property. For example, to perform 2 runs:
 ```
@@ -51,7 +50,7 @@ obj.runs = 2;
 obj.perturbations = [zeros(1,50) ones(1,125) -ones(1,15) NaN(1,150)];
 OUTPUT = obj.simulate_COIN;
 ```
-OUTPUT.runs is a cell array with one cell per run and OUTPUT.weights is a vector specifying the relative weight of each run (weights are non-negative and sum to 1). In this example, each run is assigned an equal weight, as no adaptation data was passed to the class object. However, if the parameters of the COIN model have been fit to adaptation data, and this data is passed to the class object before calling the simulate_COIN method, each run will be assigned a weight based on the likelihood of the adaptation data. In general, these weights will not be equal (although they can be). 
+OUTPUT.runs is a cell array with one cell per run and OUTPUT.weights is a vector specifying the relative weight of each run (weights are non-negative and sum to 1). The weights should be used to compute a weighted average of the simulation results across runs (see [Integrating over particles and runs](#integrating-over-particles-and-runs)). In this example, each run is assigned an equal weight, as no adaptation data was passed to the class object. However, if the parameters of the COIN model have been fit to adaptation data, and this data is passed to the class object before calling the simulate_COIN method, each run will be assigned a weight based on the likelihood of the adaptation data. In general, these weights will not be equal (although they can be). 
 
 To generate a set of weighted runs conditioned on the adaptation data of a participant: 
 
@@ -59,8 +58,6 @@ To generate a set of weighted runs conditioned on the adaptation data of a parti
 2. pass the adaptation data of the participant to the class object via the  'adaptation' property (the data should be a vector with one element per trial&mdash;use NaN on trials where adaptation was not measured),
 3. specify the number of runs to perform via the 'runs' property,
 4. and call the simulate_COIN method. 
-
-The resultant weights should be used to compute a weighted average of the simulation results across runs (see [Integrating over particles and runs](#integrating-over-particles-and-runs)).
 
 By default, the model runtime scales linearly with the number of runs, as each run is executed in series. To reduce the model runtime by executing multiple runs in parallel, see [Parallel computing](#parallel-computing).
 
@@ -142,7 +139,3 @@ To see how to fit the COIN model to synthetic force-field adaptation data with s
 The time it takes to execute multiple runs in series (e.g. using a for loop) can be prohibitively long if the number of runs is large, as the computational complexity of the model scales linearly with the number of runs. Therefore, in practice, it is advisable to use the smallest number of runs that achieves desired performance. In addition, runtime can be reduced by executing multiple runs in parallel (e.g., across different CPU cores on a computer cluster). To execute multiple runs in parallel, specify the maximum number of CPU cores available using the 'maxCores' property. The default setting of maxCores is 0, which executes multiple runs in series. 
 
 Not that the parallel computing functionality can only be used when simulating the COIN model or when calculating the negative log-likelihood, that is with the simulate_COIN and objective_COIN methods, respectively. It cannot be used when generating plots of variables, that is with the plot_COIN method.
-
-## Adaptation data format
-
-The adaptation data of a participant can be used to fit the parameters of the COIN model (see [Fitting the parameters of the COIN model to data](#fitting-the-parameters-of-the-COIN-model-to-data)) as well as to weight runs of a COIN model simulation that are conditioned on different sequences of state feedback observations (see [Performing multiple runs of a COIN model simulation](#performing-multiple-runs-of-a-COIN-model-simulation)). In both cases, the adaptation data should be formatted as a vector with one element per trial (use NaN on trials where adaptation was not measured) and assigned to the adaptation property of the class object.
