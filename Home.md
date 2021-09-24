@@ -56,9 +56,9 @@ OUTPUT = obj.simulate_COIN;
 OUTPUT.runs is a cell array with one cell per run and OUTPUT.weights is a vector specifying the relative weight of each run (weights are non-negative and sum to 1). These weights should be used to compute a weighted average of COIN model variables over runs. For example, for the motor output: 
 ```
 for run = 1:obj.runs
-    motor_output(:,run) = OUTPUT.runs{run}.motor_output;
+    motor_output(run,:) = OUTPUT.runs{run}.motor_output;
 end
-plot(sum(OUTPUT.weights.*motor_output,2))
+plot(OUTPUT.weights*motor_output)
 ```
 In this example, each run is assigned an equal weight, as no adaptation data was passed to the class object. However, if the parameters of the COIN model have been first fit to adaptation data, and this data is passed to the class object before calling the simulate_COIN method, each run will be assigned a weight based on the likelihood of the adaptation data (see [Performing multiple runs of a COIN model simulation conditioned on the adaptation data of a participant](#performing-multiple-runs-of-a-COIN-model-simulation-conditioned-on-the-adaptation-data-of-a-participant)).
 
