@@ -24,8 +24,9 @@ For a full list of properties of the COIN class, call ```help COIN``` (see 'PROP
 
 ## Running a COIN model simulation
 
-To run a COIN model simulation, first define a trial-by-trial sequence of perturbations via the 'perturbations' property (use NaN to indicate a channel trial). For example, for a spontaneous recovery paradigm:
+To run a COIN model simulation, first define a trial-by-trial sequence of perturbations via the 'perturbations' property of an object of the COIN class (use NaN to indicate a channel trial). For example, for a spontaneous recovery paradigm:
 ```
+obj = COIN;
 obj.perturbations = [zeros(1,50) ones(1,125) -ones(1,15) NaN(1,150)];
 ```
 If an experiment involves sensory cues, these can also be provided via the 'cues' property. Next call the simulate_COIN method using the dot notation:
@@ -48,7 +49,7 @@ Multiple calls to the simulate_COIN method will produce different results, even 
 
 To specify the number of runs to perform, use the 'runs' property. For example, to perform 10 runs:
 ```
-obj = COIN 
+obj = COIN;
 obj.perturbations = [zeros(1,50) ones(1,125) -ones(1,15) NaN(1,150)];
 obj.runs = 10;
 OUTPUT = obj.simulate_COIN;
@@ -70,21 +71,17 @@ The time it takes to execute multiple runs of a COIN model simulation in series 
 
 The distributions or expected values of variables inferred by the COIN model  can be plotted by activating the relevant properties of the class object. For example, to plot the predicted state distribution for each context, the predicted probabilities and the overall predicted state distribution:
 ```
-obj = COIN
+obj = COIN;
 obj.perturbations = [zeros(1,50) ones(1,125) -ones(1,15) NaN(1,150)];
 obj.runs = 10;
 obj.max_cores = feature('numcores');
 obj.plot_state_given_context = true;
 obj.plot_predicted_probabilities = true;
 obj.plot_state = true;
-obj.state_values = linspace(-1.5,1.5,500); % points to evaluate the ‘state | context’ distribution at
+obj.state_values = linspace(-1.5,1.5,500); % points to evaluate the ‘state | context’ and ‘state’ distributions at
 OUTPUT = obj.simulate_COIN;
 ```
-Note that for distributions of continuous variables, the points at which to evaluate the distribution can be specified (as shown in the example above). Next call the plot_COIN method:
-```
-PLOTS = obj.plot_COIN(OUTPUT);
-```
-This will generate the requested plots&mdash;a state | context plot and a predicted probabilities plot in this example. The structure PLOTS contains the data that is plotted (to see how the data is plotted, view the generate_figures method in COIN.m). Note that these plots may take some time to generate, as they require contexts to be relabelled in multiple particles and multiple runs on each trial. Once the contexts have been relabelled, the relevant distributions or expected values of variables are automatically averaged over particles and runs. In general, using more runs will result in cleaner, less variable plots. For a full list of variables that can be plotted and how to plot them, call ```help COIN```, and see the 'plot flags' and 'plot inputs' subsections of the 'PROPERTIES' section.
+The requested plots will be automatically generated. The data that is plotted is contained in OUTPUT.plots (to see how the data is plotted, view the generate_figures method in COIN.m). Note that these plots may take several minutes to generate, as they require contexts to be relabelled in multiple particles and multiple runs on each trial. Once the contexts have been relabelled, the relevant distributions or expected values of variables are automatically averaged over particles and runs. In general, using more runs will result in cleaner, less variable plots. For a full list of variables that can be plotted and how to plot them, call ```help COIN```, and see the 'plot flags' and 'plot inputs' subsections of the 'PROPERTIES' section. Note that for distributions of continuous variables, the points at which to evaluate the distribution can be specified (as shown in the example above).
 
 ## Fitting the parameters of the COIN model to data
 
