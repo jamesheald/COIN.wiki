@@ -93,7 +93,7 @@ The objective_COIN method returns a stochastic estimate of the negative log-like
 
 ### Fitting the parameters of the COIN model to the data of an individual participant
 
-To view code showing how to fit the parameters of the COIN model to the data of an individual participant, see [fit_parameters_to_data.m](https://github.com/jamesheald/COIN/blob/main/examples/fit_model_to_data.m) ([BADS](https://github.com/lacerbi/bads) installation required). 
+To view code showing how to fit the parameters of the COIN model to the data of an individual participant, see [fit_parameters_to_data.m](https://github.com/jamesheald/COIN/blob/main/examples/fit_parameters_to_data.m) ([BADS](https://github.com/lacerbi/bads) installation required). 
 
 #### Performing multiple runs of a COIN model simulation conditioned on the adaptation data of a participant
 
