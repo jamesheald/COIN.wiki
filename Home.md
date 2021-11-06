@@ -18,18 +18,18 @@ The COIN model is implemented as a [class in MATLAB](https://www.mathworks.com/h
 ```
 obj = COIN
 ```
-This object has properties that define the model (e.g., model parameters) and the paradigm (e.g., perturbations, sensory cues). Some properties have default values (set at the top of COIN.m), which can be overwritten. Data stored in properties can be operated on by methods (functions) of the class. 
+This object has properties that define the model and experimental paradigm (e.g., model parameters, perturbations, sensory cues). Some properties have default values, which can be overwritten. Data stored in properties can be operated on by methods of the class. 
 
 For a full list of properties of the COIN class, call ```help COIN``` (see 'PROPERTIES' section). 
 
 ## Running a COIN model simulation
 
-To run a COIN model simulation, first define a trial-by-trial sequence of perturbations via the 'perturbations' property of an object of the COIN class (use NaN to indicate a channel trial). For example, for a spontaneous recovery paradigm:
+To run a COIN model simulation, first define a trial-by-trial sequence of perturbations via the 'perturbations' property of an object of the COIN class. Use NaN to indicate a channel trial. For example, to define a spontaneous recovery paradigm:
 ```
 obj = COIN;
 obj.perturbations = [zeros(1,50) ones(1,125) -ones(1,15) NaN(1,150)];
 ```
-If an experiment involves sensory cues, these can also be provided via the 'cues' property. Next call the simulate_COIN method using the dot notation:
+Additionally, if an experiment also has sensory cues, define a trial-by-trial sequence of cues via the 'cues' property. Cues should be encoded as consecutive integers starting from 1. Next call the simulate_COIN method using the dot notation:
 ```
 OUTPUT = obj.simulate_COIN;
 ```
@@ -45,7 +45,7 @@ The state feedback observations are generated randomly within the simulate_COIN 
 
 ## Performing multiple runs of a COIN model simulation
 
-Multiple calls to the simulate_COIN method will produce different results, even for the same set of parameters and perturbation sequence, as inference in the COIN model depends on state feedback, which is generated randomly within the simulate_COIN method. Such variability in model behaviour is often undesirable. To produce consistent model behaviour for a given set of parameters and perturbation sequence, multiple runs of a simulation can be performed, each conditioned on a different state feedback sequence, and the results of the runs averaged. In general, averaging over more runs will produce cleaner, less variable results.
+Multiple calls to the simulate_COIN method will produce different results, even for the same set of parameters and perturbation sequence, as inference in the COIN model depends on state feedback that is generated randomly within the simulate_COIN method. Such variability in model behaviour is often undesirable. To produce consistent model behaviour for a given set of parameters and perturbation sequence, multiple runs of a simulation can be performed, each conditioned on a different state feedback sequence, and the results of the runs averaged. In general, averaging over more runs will produce cleaner, less variable results.
 
 To specify the number of runs to perform, use the 'runs' property. For example, to perform 10 runs:
 ```
@@ -82,7 +82,7 @@ obj.plot_state = true;
 obj.state_values = linspace(-1.5,1.5,500); % points to evaluate the ‘state | context’ and ‘state’ distributions at
 OUTPUT = obj.simulate_COIN;
 ```
-The requested plots will be automatically generated. The data that is plotted is contained in OUTPUT.plots (to see how the data is plotted, view the generate_figures method in COIN.m). Note that these plots may take several minutes to generate, as they require contexts to be relabelled in multiple particles and multiple runs on each trial. Once the contexts have been relabelled, the relevant distributions or expected values of variables are automatically averaged over particles and runs. In general, using more runs will result in cleaner, less variable plots. For a full list of variables that can be plotted and how to plot them, call ```help COIN```, and see the 'plot flags' and 'plot inputs' subsections of the 'PROPERTIES' section. Note that for distributions of continuous variables, the points at which to evaluate the distribution can be specified (as shown in the example above).
+The requested plots will be automatically generated. The data that is plotted is contained in OUTPUT.plots (to see how the data is plotted, view the generate_figures method in COIN.m). Note that these plots may take several minutes to generate, as they require contexts to be relabelled in multiple particles and multiple runs on each trial. Once the contexts have been relabelled, the relevant distributions or expected values of variables are automatically averaged over particles and runs. In general, using more runs will result in cleaner, less variable plots. For a full list of variables that can be plotted, call ```help COIN```, and see the 'plot flags' subsection of the 'PROPERTIES' section. For distributions of continuous variables, the points at which to evaluate the distribution can be specified (see the 'plot inputs' subsection of the 'PROPERTIES' section).
 
 ## Fitting the parameters of the COIN model to data
 
