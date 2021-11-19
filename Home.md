@@ -47,11 +47,11 @@ The state feedback observations are generated randomly within the simulate_COIN 
 
 Multiple calls to the simulate_COIN method will produce different results, even for the same set of parameters and perturbation sequence, as inference in the COIN model depends on state feedback that is generated randomly within the simulate_COIN method. Such variability in model behaviour is often undesirable. To produce consistent model behaviour for a given set of parameters and perturbation sequence, multiple runs of a simulation can be performed, each conditioned on a different state feedback sequence, and the results of the runs averaged. In general, averaging over more runs will produce cleaner, less variable results.
 
-To specify the number of runs to perform, use the 'runs' property. For example, to perform 10 runs:
+To specify the number of runs to perform, use the 'runs' property. For example, to perform 20 runs:
 ```
 obj = COIN;
 obj.perturbations = [zeros(1,50) ones(1,125) -ones(1,15) NaN(1,150)];
-obj.runs = 25;
+obj.runs = 20;
 OUTPUT = obj.simulate_COIN;
 ```
 OUTPUT.runs is a cell array with one cell per run and OUTPUT.weights is a vector specifying the relative weight of each run (weights are non-negative and sum to 1). These weights should be used to compute a weighted average of the motor output of the COIN model over runs: 
