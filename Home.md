@@ -51,7 +51,7 @@ To specify the number of runs to perform, use the 'runs' property. For example, 
 ```
 obj = COIN;
 obj.perturbations = [zeros(1,50) ones(1,125) -ones(1,15) NaN(1,150)];
-obj.runs = 10;
+obj.runs = 25;
 OUTPUT = obj.simulate_COIN;
 ```
 OUTPUT.runs is a cell array with one cell per run and OUTPUT.weights is a vector specifying the relative weight of each run (weights are non-negative and sum to 1). These weights should be used to compute a weighted average of the motor output of the COIN model over runs: 
