@@ -106,4 +106,4 @@ To view view code showing how to fit the parameters of the COIN model to the ave
 
 ### Fitting the parameters of the COIN model to data from multiple experiments
 
-To fit the parameters of the COIN model to data from multiple experiments simultaneously (e.g., spontaneous and evoked recovery), the negative log-likelihood of each experiment should be calculated and the sum of the log-likelihoods passed to an optimiser. 
+To fit the parameters of the COIN model to data from multiple experiments simultaneously (e.g., spontaneous and evoked recovery), the negative log-likelihood of each experiment should be calculated and the sum of these negative log-likelihoods passed to an optimiser. 
