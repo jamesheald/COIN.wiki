@@ -41,11 +41,11 @@ hold on
 plot(OUTPUT.runs{1}.motor_output)
 legend('state feedback','motor output')
 ```
-The state feedback observations are generated randomly within the simulate_COIN method by adding observation noise (sampled from the prior) to the user-defined perturbations.
+The state feedback observations are generated randomly within the simulate_COIN method by adding observation noise (sampled from the prior) to the user-defined perturbations. The motor output does not have motor noise added to it.
 
 ## Performing multiple runs of a COIN model simulation
 
-Multiple calls to the simulate_COIN method will produce different results, even for the same set of parameters and perturbation sequence, as inference in the COIN model depends on state feedback that is generated randomly within the simulate_COIN method. Such variability in model behaviour is often undesirable. To produce consistent model behaviour for a given set of parameters and perturbation sequence, multiple runs of a simulation can be performed, each conditioned on a different state feedback sequence, and the results of the runs averaged. In general, averaging over more runs will produce cleaner, less variable results.
+Multiple calls to the simulate_COIN method will produce different results, even for the same set of parameters and perturbation sequence, as inference in the COIN model depends on state feedback that is generated randomly within the simulate_COIN method. Such variability in model behaviour is often undesirable. To produce consistent model behaviour for a given set of parameters and perturbation sequence, multiple runs of a simulation can be performed, each conditioned on a different state feedback sequence, and the results of the runs averaged. In general, averaging over more runs will produce cleaner, less variable results (but will be less representative of a single participant).
 
 To specify the number of runs to perform, use the 'runs' property. For example, to perform 10 runs:
 ```
@@ -62,11 +62,11 @@ end
 figure
 plot(OUTPUT.weights*motor_output)
 ```
-In this example, each run is assigned an equal weight, as no adaptation data was passed to the class object. However, if the parameters of the COIN model have been first fit to adaptation data, and this data is passed to the class object before calling the simulate_COIN method, each run will be assigned a weight based on the likelihood of the adaptation data (see [Performing multiple runs of a COIN model simulation conditioned on the adaptation data of a participant](#performing-multiple-runs-of-a-COIN-model-simulation-conditioned-on-the-adaptation-data-of-a-participant)).
+In this example, each run is assigned an equal weight, as no adaptation data was passed to the class object. However, if the parameters of the COIN model have been fit to adaptation data, and this data is passed to the class object before calling the simulate_COIN method, each run will be assigned a weight based on the likelihood of the adaptation data (see [Performing multiple runs of a COIN model simulation conditioned on the adaptation data of a participant](#performing-multiple-runs-of-a-COIN-model-simulation-conditioned-on-the-adaptation-data-of-a-participant)).
 
 ### Parallel computing
 
-The time it takes to execute multiple runs of a COIN model simulation in series (e.g., using a for loop) can be prohibitively long if the number of runs is large. To execute multiple runs in parallel across different CPU cores and thus reduce the model runtime, specify the maximum number of CPU cores available using the 'max_cores' property (the default setting of max_cores is 0, which executes multiple runs in series). You may want to use a computer cluster.
+The time it takes to execute multiple runs of a COIN model simulation in series (e.g., using a for loop) can be prohibitively long if the number of runs is large. To execute multiple runs in parallel across different CPU cores, specify the maximum number of CPU cores available using the 'max_cores' property (the default setting of max_cores is 0, which executes multiple runs in series). You may want to use a computer cluster.
 
 ## Plotting COIN model variables
 
@@ -74,7 +74,7 @@ The distributions or expected values of variables inferred by the COIN model  ca
 ```
 obj = COIN;
 obj.perturbations = [zeros(1,50) ones(1,125) -ones(1,15) NaN(1,150)];
-obj.runs = 30;
+obj.runs = 25;
 obj.max_cores = feature('numcores');
 obj.plot_state_given_context = true;
 obj.plot_predicted_probabilities = true;
@@ -104,7 +104,7 @@ Once the parameters of the COIN model have been fit to the adaptation data of a 
 
 ### Fitting the parameters of the COIN model to the average data of a group of participants
 
-To view code showing how to fit the parameters of the COIN model to the average data of a group of participants, see [fit_parameters_to_data.m](https://github.com/jamesheald/COIN/blob/main/examples/fit_parameters_to_data.m) (specify the number of participants in the group at the top of the file; [BADS](https://github.com/lacerbi/bads) installation required). Note that this method assumes that the average adaptation data across participants can be calculated without reordering the adaptation data of each participant (the *n*<sup>th</sup> average adaptation data point of the group is calculated as the average *n*<sup>th</sup> adaptation data point of each participant).
+To view code showing how to fit the parameters of the COIN model to the average data of a group of participants, see [fit_parameters_to_data.m](https://github.com/jamesheald/COIN/blob/main/examples/fit_parameters_to_data.m) (specify the number of participants in the group at the top of the file; [BADS](https://github.com/lacerbi/bads) installation required). Note that this method assumes that the average adaptation data across participants can be calculated without reordering the adaptation data of each participant, that is, that the *n*<sup>th</sup> average adaptation data point of the group is calculated as the average *n*<sup>th</sup> adaptation data point of each participant.
 
 ### Fitting the parameters of the COIN model to data from multiple experiments
 
