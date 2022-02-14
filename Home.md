@@ -96,7 +96,7 @@ The objective_COIN method returns a stochastic estimate of the negative log-like
 
 ### Fitting the parameters of the COIN model to the data of an individual participant
 
-To view code showing how to fit the parameters of the COIN model to the data of an individual participant (in the case where cues exist, which has one extra free parameter), see [fit_parameters_to_data.m](https://github.com/jamesheald/COIN/blob/main/examples/fit_parameters_to_data.m) ([BADS](https://github.com/lacerbi/bads) installation required). 
+To view code showing how to fit the parameters of the COIN model to the data of an individual participant (in the case where sensory cues exist, which has one extra free parameter), see [fit_parameters_to_data.m](https://github.com/jamesheald/COIN/blob/main/examples/fit_parameters_to_data.m) ([BADS](https://github.com/lacerbi/bads) installation required). 
 
 #### Performing multiple runs of a COIN model simulation conditioned on the adaptation data of a participant
 
@@ -104,7 +104,7 @@ Once the parameters of the COIN model have been fit to the adaptation data of a 
 
 ### Fitting the parameters of the COIN model to the average data of a group of participants
 
-To view code showing how to fit the parameters of the COIN model to the average data of a group of participants (again, in the case where cues exist), see [fit_parameters_to_data.m](https://github.com/jamesheald/COIN/blob/main/examples/fit_parameters_to_data.m) (specify the number of participants in the group at the top of the file; [BADS](https://github.com/lacerbi/bads) installation required). Note that this method assumes that the average adaptation data across participants can be calculated without reordering the adaptation data of each participant, that is, that the *n*<sup>th</sup> average adaptation data point of the group is the average *n*<sup>th</sup> adaptation data point of each participant.
+To view code showing how to fit the parameters of the COIN model to the average data of a group of participants (again, in the case where sensory cues exist), see [fit_parameters_to_data.m](https://github.com/jamesheald/COIN/blob/main/examples/fit_parameters_to_data.m) (specify the number of participants in the group at the top of the file; [BADS](https://github.com/lacerbi/bads) installation required). Note that this method assumes that the average adaptation data across participants can be calculated without reordering the adaptation data of each participant, that is, that the *n*<sup>th</sup> average adaptation data point of the group is the average *n*<sup>th</sup> adaptation data point of each participant.
 
 ### Fitting the parameters of the COIN model to data from multiple experiments
 
